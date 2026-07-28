@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Istanbul — Asylum of Taste · Namangan</title>
+<meta name="description" content="Istanbul - Asylum of Taste — authentic Turkish & Uzbek restaurant in Namangan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#120d0a;
+  --bg-panel:#1c1510;
+  --bg-panel-2:#251b14;
+  --bg-panel-3:#2c2018;
+  --line: rgba(230,198,152,0.14);
+  --line-strong: rgba(230,198,152,0.26);
+  --ink:#f4e9d8;
+  --ink-dim:#cdb99e;
+  --ink-faint:#8f7c67;
+  --brass:#c8863f;
+  --brass-bright:#eab064;
+  --iznik:#3e7167;
+  --iznik-bright:#63a297;
+  --ember:#b1492e;
+  --shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  --radius: 2px;
+  --maxw: 1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg-deep);
+  color:var(--ink);
+  font-family:'Nunito Sans', sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Playfair Display', serif;
+  font-weight:600;
+  margin:0;
+  letter-spacing:0.01em;
+}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:2px solid var(--brass-bright);outline-offset:3px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-family:'Nunito Sans',sans-serif;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--brass-bright);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow .glyph{width:16px;height:16px;color:var(--brass-bright);flex:none;}
+.rule{
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+  border:none;margin:0;
+}
+.tulip-strip{
+  height:22px;
+  background-repeat:repeat-x;
+  background-size:44px 22px;
+  opacity:0.55;
+}
+
+/* ===== NAV ===== */
+header.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(18,13,10,0.72);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:background .3s ease;
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;letter-spacing:0.06em;
+  color:var(--ink);
+}
+.brand .glyph{width:22px;height:22px;color:var(--brass-bright);flex:none;}
+.brand small{
+  display:block;font-family:'Nunito Sans',sans-serif;font-weight:600;
+  font-size:9px;letter-spacing:0.24em;color:var(--ink-faint);text-transform:uppercase;
+}
+nav.links{display:flex;gap:30px;}
+nav.links a{
+  font-size:13.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  color:var(--ink-dim);position:relative;padding:4px 0;
+  transition:color .2s ease;
+}
+nav.links a:hover{color:var(--brass-bright);}
+.nav-right{display:flex;align-items:center;gap:18px;}
+.lang-switch{display:flex;gap:2px;border:1px solid var(--line-strong);border-radius:20px;padding:3px;}
+.lang-switch button{
+  background:none;border:none;color:var(--ink-faint);font-size:11.5px;font-weight:800;
+  letter-spacing:0.06em;padding:6px 11px;border-radius:16px;transition:all .2s ease;
+}
+.lang-switch button.active{background:var(--brass);color:#1a1108;}
+.lang-switch button:not(.active):hover{color:var(--ink);}
+.burger{display:none;background:none;border:none;color:var(--ink);width:28px;height:22px;position:relative;}
+.burger span{position:absolute;left:0;right:0;height:2px;background:currentColor;transition:.25s;}
+.burger span:nth-child(1){top:0;}
+.burger span:nth-child(2){top:10px;}
+.burger span:nth-child(3){top:20px;}
+.mobile-panel{
+  display:none;position:fixed;inset:0;top:0;background:var(--bg-deep);
+  z-index:99;padding:100px 28px 40px;flex-direction:column;gap:26px;
+}
+.mobile-panel.open{display:flex;}
+.mobile-panel a{font-family:'Playfair Display',serif;font-size:26px;color:var(--ink);}
+.mobile-panel .lang-switch{align-self:flex-start;margin-top:10px;}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 15%, rgba(200,134,63,0.16), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(62,113,103,0.14), transparent 60%),
+    linear-gradient(180deg, #150f0b 0%, #120d0a 60%, #0f0b08 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(230,198,152,0.05) 1px, transparent 1.4px);
+  background-size:26px 26px;
+  opacity:0.5;pointer-events:none;
+}
+.hero-motif{
+  position:absolute;right:-6%;top:50%;transform:translateY(-50%);
+  width:560px;height:560px;opacity:0.09;color:var(--brass-bright);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:150px 28px 90px;
+  width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid var(--line-strong);border-radius:30px;padding:7px 16px 7px 12px;
+  font-size:12.5px;font-weight:700;letter-spacing:0.04em;color:var(--ink-dim);
+  margin-bottom:30px;
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--iznik-bright);box-shadow:0 0 8px var(--iznik-bright);}
+.hero-badge.closed .dot{background:var(--ember);box-shadow:0 0 8px var(--ember);}
+.hero-badge .glyph{width:15px;height:15px;color:var(--brass-bright);}
+h1.hero-title{
+  font-size:clamp(52px, 9vw, 108px);line-height:0.95;color:var(--ink);
+  letter-spacing:0.005em;
+}
+h1.hero-title em{
+  font-style:normal;color:var(--brass-bright);
+  display:block;font-size:0.32em;letter-spacing:0.3em;text-transform:uppercase;
+  margin-top:16px;font-family:'Nunito Sans',sans-serif;font-weight:700;
+}
+.hero-sub{
+  max-width:560px;margin-top:28px;font-size:18px;color:var(--ink-dim);line-height:1.7;
+}
+.hero-cta{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 28px;
+  font-size:13.5px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;
+  border-radius:2px;transition:all .25s ease;border:1px solid transparent;white-space:nowrap;
+}
+.btn .glyph{width:16px;height:16px;}
+.btn-primary{background:var(--brass);color:#1a1108;}
+.btn-primary:hover{background:var(--brass-bright);transform:translateY(-2px);}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--brass-bright);color:var(--brass-bright);transform:translateY(-2px);}
+.hero-scroll{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-faint);
+  font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;
+}
+.hero-scroll .line{width:1px;height:34px;background:linear-gradient(var(--brass-bright), transparent);animation:scrollpulse 2s ease-in-out infinite;}
+@keyframes scrollpulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* ===== SECTION shared ===== */
+section{position:relative;padding:110px 0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(32px,4vw,46px);margin-top:16px;color:var(--ink);}
+.section-head p{margin-top:18px;font-size:16.5px;color:var(--ink-dim);}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+
+/* ===== ABOUT ===== */
+.about{background:var(--bg-panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.about-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:70px;align-items:start;}
+.about-text p{font-size:17px;color:var(--ink-dim);line-height:1.85;}
+.badge-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
+.pill{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);
+  border-radius:30px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--ink-dim);
+}
+.pill .glyph{width:15px;height:15px;color:var(--iznik-bright);}
+.rating-card{
+  border:1px solid var(--line-strong);background:var(--bg-panel-2);padding:38px 32px;
+  border-radius:2px;position:relative;
+}
+.rating-card::before{
+  content:"";position:absolute;top:0;left:0;width:34px;height:3px;background:var(--brass);
+}
+.rating-num{font-family:'Playfair Display',serif;font-size:56px;color:var(--brass-bright);line-height:1;}
+.stars{display:flex;gap:4px;margin:14px 0;color:var(--brass-bright);}
+.stars .glyph{width:18px;height:18px;}
+.rating-sub{color:var(--ink-dim);font-size:14px;}
+.mini-quote{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-dim);font-style:italic;}
+.mini-quote span{color:var(--ink-faint);font-style:normal;display:block;margin-top:8px;font-size:12.5px;letter-spacing:0.04em;}
+
+/* ===== DAY JOURNEY ===== */
+.day-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  padding:64px 0;
+}
+.day-row:not(:last-child){border-bottom:1px solid var(--line);}
+.day-row.flip .day-media{order:2;}
+.day-row.flip .day-copy{order:1;}
+.day-media{position:relative;border-radius:2px;overflow:hidden;box-shadow:var(--shadow);}
+.day-media img{width:100%;height:420px;object-fit:cover;transition:transform .7s ease;}
+.day-media:hover img{transform:scale(1.05);}
+.day-time{
+  position:absolute;left:18px;bottom:18px;background:rgba(18,13,10,0.75);backdrop-filter:blur(6px);
+  border:1px solid var(--line-strong);padding:8px 16px;border-radius:30px;
+  font-size:12.5px;font-weight:700;letter-spacing:0.08em;color:var(--brass-bright);
+  display:flex;align-items:center;gap:8px;
+}
+.day-time .glyph{width:14px;height:14px;}
+.day-copy .index{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink-faint);letter-spacing:0.1em;}
+.day-copy h3{font-size:clamp(26px,3vw,34px);margin-top:10px;color:var(--ink);}
+.day-copy p{margin-top:16px;color:var(--ink-dim);font-size:16px;line-height:1.8;max-width:460px;}
+
+/* ===== AMENITIES ===== */
+.amenities{background:var(--bg-panel);}
+.amenity-grid{
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);
+}
+.amenity-card{
+  background:var(--bg-deep);padding:30px 22px;display:flex;flex-direction:column;gap:14px;
+  transition:background .25s ease;
+}
+.amenity-card:hover{background:var(--bg-panel-2);}
+.amenity-card .glyph{width:26px;height:26px;color:var(--brass-bright);}
+.amenity-card b{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:0.01em;}
+
+/* ===== REVIEWS ===== */
+.reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+.review-track{
+  display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:24px;margin-top:50px;
+}
+.review-card{
+  border:1px solid var(--line);background:var(--bg-panel-2);padding:32px 28px;border-radius:2px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.review-card .stars{color:var(--brass-bright);}
+.review-card .stars .glyph{width:14px;height:14px;}
+.review-card p{color:var(--ink-dim);font-size:15px;line-height:1.75;}
+.review-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);}
+.review-name{font-weight:700;font-size:13.5px;color:var(--ink);}
+.review-src{font-size:11.5px;color:var(--ink-faint);letter-spacing:0.05em;text-transform:uppercase;}
+
+/* ===== VISIT ===== */
+.visit{background:var(--bg-panel);border-top:1px solid var(--line);}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.info-block{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);}
+.info-block:last-child{border-bottom:none;}
+.info-block .glyph{width:22px;height:22px;color:var(--brass-bright);flex:none;margin-top:2px;}
+.info-block b{display:block;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;}
+.info-block a, .info-block p{font-size:16.5px;color:var(--ink);}
+.info-block a:hover{color:var(--brass-bright);}
+.map-frame{border:1px solid var(--line-strong);border-radius:2px;overflow:hidden;box-shadow:var(--shadow);height:100%;min-height:420px;}
+.map-frame iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(0.3) contrast(1.05);}
+.visit-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg-deep);padding:70px 0 34px;}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:48px;}
+.foot-brand{max-width:340px;}
+.foot-brand .brand{margin-bottom:16px;}
+.foot-brand p{color:var(--ink-faint);font-size:14.5px;line-height:1.8;}
+.social-row{display:flex;gap:14px;}
+.social-row a{
+  width:42px;height:42px;border:1px solid var(--line-strong);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-dim);
+  transition:all .2s ease;
+}
+.social-row a:hover{border-color:var(--brass-bright);color:var(--brass-bright);transform:translateY(-3px);}
+.social-row .glyph{width:18px;height:18px;}
+.foot-cols{display:flex;gap:70px;flex-wrap:wrap;}
+.foot-col b{display:block;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px;}
+.foot-col a, .foot-col p{display:block;font-size:14.5px;color:var(--ink-dim);margin-bottom:10px;}
+.foot-col a:hover{color:var(--brass-bright);}
+.foot-bottom{
+  padding-top:28px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:12.5px;color:var(--ink-faint);letter-spacing:0.03em;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{
+  position:fixed;inset:0;background:rgba(10,7,5,0.92);z-index:200;
+  display:none;align-items:center;justify-content:center;padding:40px;
+}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:min(900px,92vw);max-height:86vh;border-radius:2px;box-shadow:var(--shadow);}
+.lightbox-close{position:absolute;top:26px;right:32px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;}
+.lightbox-close .glyph{width:18px;height:18px;}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:980px){
+  nav.links{display:none;}
+  .burger{display:block;}
+  .about-grid, .visit-grid{grid-template-columns:1fr;gap:44px;}
+  .day-row, .day-row.flip{grid-template-columns:1fr;gap:28px;}
+  .day-row .day-media, .day-row.flip .day-media{order:1 !important;}
+  .day-row .day-copy, .day-row.flip .day-copy{order:2 !important;}
+  .review-track{grid-template-columns:1fr 1fr;}
+  section{padding:80px 0;}
+}
+@media (max-width:640px){
+  .hero-inner{padding:130px 20px 70px;}
+  .wrap{padding:0 20px;}
+  .review-track{grid-template-columns:1fr;}
+  .amenity-grid{grid-template-columns:repeat(2,1fr);}
+  .day-media img{height:280px;}
+  .foot-top{flex-direction:column;}
+  .foot-cols{gap:40px;}
+  .hero-cta .btn{width:100%;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg style="display:none">
+<symbol id="i-tea" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7 9h10l-1.2 10.2a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9 3.5c.6 1 .2 1.6-.3 2.3-.6.8-1 1.5-.2 2.7M13.5 3.5c.6 1 .2 1.6-.3 2.3-.6.8-1 1.5-.2 2.7"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 10.5h1.5a2 2 0 0 1 0 4H16"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 3.5c.5.9.2 1.4-.2 2-.5.7-.8 1.3-.1 2.3M12 3.5c.5.9.2 1.4-.2 2-.5.7-.8 1.3-.1 2.3"/></symbol>
+<symbol id="i-cocktail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16l-7 8v6M12 13 4 5m8 8 8-8M9 19h6"/></symbol>
+<symbol id="i-halal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M14.5 4a8 8 0 1 0 0 16 8.5 8.5 0 0 1 0-16Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m18 9 .8 1.8L20.6 12l-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8Z"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M6 3v7.5a2 2 0 0 0 4 0V3M8 10.5V21M6 3v4M10 3v4M17 3c-2 1-3 3-3 6s1 3 3 3v9"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="18" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="18" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="i-tray" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3 16h18l-2 4H5l-2-4Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M7 16a5 5 0 0 1 10 0"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M5 19c8 1 13-4 14-14-10 0-15 5-14 14Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M5 19c2-5 5-8 10-11"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 9.5h16M8 3.5v4M16 3.5v4"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-wheelchair" viewBox="0 0 24 24"><circle cx="14" cy="5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 8v5l-4 6M12 13h6M12 8h5l3 4M9 19a5 5 0 1 1 3-9"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 16v-3l2-5h12l2 5v3"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 16h16v2.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V17H7v1.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V16Z"/><circle cx="8" cy="17" r="0.2"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 10h18"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M15 15h3"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9 11v.01M15 11v.01M8.5 15c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M6 3.5h3l1.5 4-2 1.6a12 12 0 0 0 6.4 6.4l1.6-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 4.5 5.1 1.5 1.5 0 0 1 6 3.5Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.7.7-5 4.7 1.4 6.7-6-3.5-6 3.5 1.4-6.7-5-4.7 6.7-.7Z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></symbol>
+<symbol id="i-telegram" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3 11.2 20 4l-3 16-5.6-4.2-2.7 2.6-.3-4L17 7.3 6.6 13.4 3 11.2Z"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M14 21v-7h2.5l.5-3H14V9c0-1 .3-1.7 1.7-1.7H17V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H8v3h2.6v7Z"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10.5 9.3v5.4l5-2.7Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand"><svg class="glyph"><use href="#i-tea"/></svg><span>ISTANBUL<small class="i18n" data-ru="Приют вкуса · Наманган" data-en="Asylum of Taste · Namangan" data-uz="Did boshpanasi · Namangan">Приют вкуса · Наманган</small></span></a>
+    <nav class="links">
+      <a href="#about" class="i18n" data-ru="О нас" data-en="About" data-uz="Biz haqimizda">О нас</a>
+      <a href="#journey" class="i18n" data-ru="День в Istanbul" data-en="A day here" data-uz="Kun tartibi">День в Istanbul</a>
+      <a href="#amenities" class="i18n" data-ru="Возможности" data-en="Amenities" data-uz="Imkoniyatlar">Возможности</a>
+      <a href="#reviews" class="i18n" data-ru="Отзывы" data-en="Reviews" data-uz="Sharhlar">Отзывы</a>
+      <a href="#visit" class="i18n" data-ru="Контакты" data-en="Visit" data-uz="Manzil">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang-btn="ru" class="active">RU</button>
+        <button data-lang-btn="en">EN</button>
+        <button data-lang-btn="uz">UZ</button>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#about">О нас</a>
+  <a href="#journey">День в Istanbul</a>
+  <a href="#amenities">Возможности</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#visit">Контакты</a>
+  <div class="lang-switch">
+    <button data-lang-btn="ru" class="active">RU</button>
+    <button data-lang-btn="en">EN</button>
+    <button data-lang-btn="uz">UZ</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <svg class="hero-motif" viewBox="0 0 24 24"><use href="#i-tea"/></svg>
+  <div class="hero-inner">
+    <div class="hero-badge" id="openBadge">
+      <span class="dot"></span>
+      <svg class="glyph"><use href="#i-clock"/></svg>
+      <span class="i18n" id="openText" data-ru="Открыто сейчас · до 23:00" data-en="Open now · until 11 PM" data-uz="Hozir ochiq · 23:00 gacha">Открыто сейчас · до 23:00</span>
+    </div>
+    <h1 class="hero-title">ISTANBUL<em class="i18n" data-ru="Приют вкуса" data-en="Asylum of Taste" data-uz="Did boshpanasi">Приют вкуса</em></h1>
+    <p class="hero-sub i18n" data-ru="Аутентичная турецкая и узбекская кухня в самом сердце Намангана — один из самых любимых ресторанов города по мнению сотен гостей." data-en="Authentic Turkish and Uzbek cuisine in the heart of Namangan — one of the city's most loved restaurants, according to hundreds of guests." data-uz="Namangan markazida haqiqiy turk va o'zbek taomlari — yuzlab mehmonlar fikricha, shahardagi eng sevimli restoranlardan biri.">Аутентичная турецкая и узбекская кухня в самом сердце Намангана — один из самых любимых ресторанов города по мнению сотен гостей.</p>
+    <div class="hero-cta">
+      <a href="tel:+998555000800" class="btn btn-primary"><svg class="glyph"><use href="#i-phone"/></svg><span class="i18n" data-ru="Позвонить и забронировать" data-en="Call & reserve" data-uz="Qo'ng'iroq qilish">Позвонить и забронировать</span></a>
+      <a href="https://www.google.com/maps?q=2J5G%2B2W6,+A.Irmatov,+Namangan,+Uzbekistan" target="_blank" rel="noopener" class="btn btn-ghost"><svg class="glyph"><use href="#i-pin"/></svg><span class="i18n" data-ru="Проложить маршрут" data-en="Get directions" data-uz="Yo'nalishni oching">Проложить маршрут</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span class="i18n" data-ru="Листайте" data-en="Scroll" data-uz="Pastga">Листайте</span><span class="line"></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow"><svg class="glyph"><use href="#i-leaf"/></svg><span class="i18n" data-ru="О ресторане" data-en="About" data-uz="Restoran haqida">О ресторане</span></div>
+        <h2 class="i18n" data-ru="Дом турецкого гостеприимства" data-en="A house of Turkish hospitality" data-uz="Turk mehmondo'stligi uyi">Дом турецкого гостеприимства</h2>
+        <div class="about-text" style="margin-top:24px;">
+          <p class="i18n" data-ru="От насыщенного турецкого завтрака кахвалты до вечернего ужина при свечах — Istanbul соединяет тепло восточного гостеприимства со спокойной, уютной атмосферой. Просторный зал одинаково хорош для больших компаний, семейных обедов и тихого ужина в одиночку." data-en="From a hearty Turkish kahvaltı breakfast to candlelit evening dinners, Istanbul brings together the warmth of Eastern hospitality and a calm, cozy room. Spacious enough for big groups, family lunches, or a quiet table for one." data-uz="To'yimli turkona kahvaltıdan tortib, sham yorug'ida o'tadigan kechki ovqatgacha — Istanbul sharq mehmondo'stligining iliqligini xotirjam va shinam muhit bilan birlashtiradi. Katta kompaniyalar, oilaviy tushliklar va yakka mehmonlar uchun ham bab-baravar qulay.">От насыщенного турецкого завтрака кахвалты до вечернего ужина при свечах — Istanbul соединяет тепло восточного гостеприимства со спокойной, уютной атмосферой. Просторный зал одинаково хорош для больших компаний, семейных обедов и тихого ужина в одиночку.</p>
+        </div>
+        <div class="badge-row">
+          <div class="pill"><svg class="glyph"><use href="#i-halal"/></svg><span class="i18n" data-ru="Халяльная кухня" data-en="Halal kitchen" data-uz="Halol taomlar">Халяльная кухня</span></div>
+          <div class="pill"><svg class="glyph"><use href="#i-wheelchair"/></svg><span class="i18n" data-ru="Доступно для колясок" data-en="Wheelchair accessible" data-uz="Nogironlar aravachasi uchun qulay">Доступно для колясок</span></div>
+          <div class="pill"><svg class="glyph"><use href="#i-kids"/></svg><span class="i18n" data-ru="Подходит для детей" data-en="Good for kids" data-uz="Bolalar uchun qulay">Подходит для детей</span></div>
+          <div class="pill"><svg class="glyph"><use href="#i-calendar"/></svg><span class="i18n" data-ru="Бронирование столиков" data-en="Reservations" data-uz="Joy band qilish">Бронирование столиков</span></div>
+        </div>
+      </div>
+      <div class="rating-card reveal">
+        <div class="rating-num">4.3</div>
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <div class="rating-sub i18n" data-ru="143 отзыва на Google" data-en="143 reviews on Google" data-uz="Google'da 143 ta sharh">143 отзыва на Google</div>
+        <div class="mini-quote i18n" data-ru="«Один из лучших ресторанов города»" data-en="“One of the best restaurants in town”" data-uz="«Shahardagi eng yaxshi restoranlardan biri»">«Один из лучших ресторанов города»</div>
+        <span class="mini-quote" style="border:none;padding-top:0;margin-top:8px;"><span class="i18n" data-ru="— из отзывов гостей" data-en="— from guest reviews" data-uz="— mehmonlar sharhlaridan">— из отзывов гостей</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><svg class="glyph"><use href="#i-clock"/></svg><span class="i18n" data-ru="Расписание" data-en="Timeline" data-uz="Kun tartibi">Расписание</span></div>
+      <h2 class="i18n" data-ru="Один день в Istanbul" data-en="A day at Istanbul" data-uz="Istanbul'dagi bir kun">Один день в Istanbul</h2>
+      <p class="i18n" data-ru="Мы открыты каждый день с 07:00 до 23:00 — есть повод зайти в любое время." data-en="Open every day from 7 AM to 11 PM — there's a reason to stop by any time." data-uz="Har kuni soat 07:00 dan 23:00 gacha ochiqmiz — kun bo'yi kelishga sabab topiladi.">Мы открыты каждый день с 07:00 до 23:00 — есть повод зайти в любое время.</p>
+    </div>
+
+    <div class="day-row reveal">
+      <div class="day-media"><img src="images/breakfast.jpg" alt="Turkish breakfast spread"><div class="day-time"><svg class="glyph"><use href="#i-cup"/></svg><span>07:00</span></div></div>
+      <div class="day-copy">
+        <div class="index i18n" data-ru="01 · Завтрак" data-en="01 · Breakfast" data-uz="01 · Nonushta">01 · Завтрак</div>
+        <h3 class="i18n" data-ru="Турецкое кахвалты" data-en="A proper kahvaltı" data-uz="Haqiqiy kahvaltı">Турецкое кахвалты</h3>
+        <p class="i18n" data-ru="Оливки, сыры, яичница, свежая выпечка, домашние джемы и горячий чай в тонком стакане — классический турецкий завтрак на большом подносе, чтобы делить его с близкими." data-en="Olives, cheeses, eggs, warm bread, homemade jams and hot tea in a slim glass — the classic Turkish breakfast spread, served on one big tray to share." data-uz="Zaytun, pishloqlar, tuxum, issiq non, uy qiyomlari va nozik stakanda choy — yaqinlar bilan bo'lishish uchun katta laganda tortiladigan klassik turk nonushtasi.">Оливки, сыры, яичница, свежая выпечка, домашние джемы и горячий чай в тонком стакане — классический турецкий завтрак на большом подносе, чтобы делить его с близкими.</p>
+      </div>
+    </div>
+
+    <div class="day-row flip reveal">
+      <div class="day-media"><img src="images/lunch-table.jpg" alt="Lunch table setting"><div class="day-time"><svg class="glyph"><use href="#i-fork"/></svg><span>12:00</span></div></div>
+      <div class="day-copy">
+        <div class="index i18n" data-ru="02 · Обед" data-en="02 · Lunch" data-uz="02 · Tushlik">02 · Обед</div>
+        <h3 class="i18n" data-ru="Tushlikga marhamat" data-en="Welcome to lunch" data-uz="Tushlikga marhamat">Tushlikga marhamat</h3>
+        <p class="i18n" data-ru="Свежие салаты, хрустящий картофель, фирменные закуски и быстрая, внимательная подача — идеальный обеденный перерыв в кругу коллег или семьи." data-en="Fresh salads, crisp fries, signature starters and quick, attentive service — the perfect lunch break with colleagues or family." data-uz="Yangi salatlar, xrustik kartoshka, maxsus tishlash-tishlashlar va tez, e'tiborli xizmat — hamkasblar yoki oila davrasida mukammal tushlik tanaffusi.">Свежие салаты, хрустящий картофель, фирменные закуски и быстрая, внимательная подача — идеальный обеденный перерыв в кругу коллег или семьи.</p>
+      </div>
+    </div>
+
+    <div class="day-row reveal">
+      <div class="day-media"><img src="images/istanbul-vibe.jpg" alt="Evening dinner atmosphere"><div class="day-time"><svg class="glyph"><use href="#i-cocktail"/></svg><span>19:00</span></div></div>
+      <div class="day-copy">
+        <div class="index i18n" data-ru="03 · Ужин" data-en="03 · Dinner" data-uz="03 · Kechki ovqat">03 · Ужин</div>
+        <h3 class="i18n" data-ru="Istanbul vibe" data-en="Istanbul vibe" data-uz="Istanbul vibe">Istanbul vibe</h3>
+        <p class="i18n" data-ru="Приглушённый свет, аутентичная турецкая и узбекская кухня и неспешный вечер — гости отмечают уютную атмосферу и вежливый персонал, который угощает блюдами от шефа." data-en="Low light, authentic Turkish and Uzbek cooking, and an unhurried evening — guests often mention the cozy atmosphere and kind staff who bring out treats from the chef." data-uz="Xira yorug'lik, haqiqiy turk va o'zbek taomlari hamda shoshilinchsiz kech — mehmonlar shinam muhit va oshpazdan sovg'a taomlar tortiq qiladigan mehribon xodimlarni tez-tez tilga oladi.">Приглушённый свет, аутентичная турецкая и узбекская кухня и неспешный вечер — гости отмечают уютную атмосферу и вежливый персонал, который угощает блюдами от шефа.</p>
+      </div>
+    </div>
+
+    <div class="day-row flip reveal">
+      <div class="day-media"><img src="images/dessert.jpg" alt="Signature dessert"><div class="day-time"><svg class="glyph"><use href="#i-tea"/></svg><span class="i18n" data-ru="в любое время" data-en="any time" data-uz="istalgan vaqtda">в любое время</span></div></div>
+      <div class="day-copy">
+        <div class="index i18n" data-ru="04 · Десерты и чай" data-en="04 · Desserts & tea" data-uz="04 · Shirinliklar va choy">04 · Десерты и чай</div>
+        <h3 class="i18n" data-ru="Сладкое послевкусие" data-en="A sweet finish" data-uz="Shirin yakun">Сладкое послевкусие</h3>
+        <p class="i18n" data-ru="Гости особенно выделяют десерты и чайную карту Istanbul — тёплый бисквит с карамелью и чашка ароматного кофе или чая — лучшее завершение любого визита." data-en="Guests often single out the desserts and tea menu — a warm caramel-soaked cake with a cup of good coffee or tea makes for the best ending to any visit." data-uz="Mehmonlar ayniqsa Istanbul'ning shirinliklari va choy menyusini alohida qayd etishadi — karamelli issiq keks va xushbo'y qahva yoki choy — har qanday tashrifning eng yaxshi yakuni.">Гости особенно выделяют десерты и чайную карту Istanbul — тёплый бисквит с карамелью и чашка ароматного кофе или чая — лучшее завершение любого визита.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><svg class="glyph"><use href="#i-tray"/></svg><span class="i18n" data-ru="Удобства" data-en="What we offer" data-uz="Imkoniyatlar">Удобства</span></div>
+      <h2 class="i18n" data-ru="Всё для комфортного визита" data-en="Everything for a comfortable visit" data-uz="Qulay tashrif uchun har narsa">Всё для комфортного визита</h2>
+    </div>
+  </div>
+  <div class="amenity-grid reveal">
+    <div class="amenity-card"><svg class="glyph"><use href="#i-leaf"/></svg><b class="i18n" data-ru="Терраса" data-en="Terrace" data-uz="Terrasa">Терраса</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-truck"/></svg><b class="i18n" data-ru="Доставка" data-en="Delivery" data-uz="Yetkazib berish">Доставка</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-bag"/></svg><b class="i18n" data-ru="Еда навынос" data-en="Takeout" data-uz="Olib ketish">Еда навынос</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-fork"/></svg><b class="i18n" data-ru="Обслуживание официантами" data-en="Table service" data-uz="Ofitsiant xizmati">Обслуживание официантами</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-tray"/></svg><b class="i18n" data-ru="Кейтеринг" data-en="Catering" data-uz="Ketering">Кейтеринг</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-cup"/></svg><b class="i18n" data-ru="Хороший кофе" data-en="Good coffee" data-uz="Yaxshi qahva">Хороший кофе</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-tea"/></svg><b class="i18n" data-ru="Чайная карта" data-en="Tea menu" data-uz="Choy menyusi">Чайная карта</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-cocktail"/></svg><b class="i18n" data-ru="Коктейли" data-en="Cocktails" data-uz="Kokteyllar">Коктейли</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-halal"/></svg><b class="i18n" data-ru="Халяльные блюда" data-en="Halal food" data-uz="Halol taomlar">Халяльные блюда</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-kids"/></svg><b class="i18n" data-ru="Детское меню" data-en="Kids menu" data-uz="Bolalar menyusi">Детское меню</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-calendar"/></svg><b class="i18n" data-ru="Бронирование столиков" data-en="Reservations" data-uz="Joy band qilish">Бронирование столиков</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-wheelchair"/></svg><b class="i18n" data-ru="Доступно для колясок" data-en="Wheelchair accessible" data-uz="Nogironlar aravachasi uchun qulay">Доступно для колясок</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-car"/></svg><b class="i18n" data-ru="Бесплатная парковка" data-en="Free parking" data-uz="Bepul avtoturargoh">Бесплатная парковка</b></div>
+    <div class="amenity-card"><svg class="glyph"><use href="#i-card"/></svg><b class="i18n" data-ru="Бесконтактная оплата" data-en="Contactless payment" data-uz="Kontaktsiz to'lov">Бесконтактная оплата</b></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-head reveal">
+      <div>
+        <div class="eyebrow"><svg class="glyph"><use href="#i-star"/></svg><span class="i18n" data-ru="Гости говорят" data-en="Guests say" data-uz="Mehmonlar fikri">Гости говорят</span></div>
+        <h2 class="i18n" data-ru="Отзывы из первых рук" data-en="Reviews, straight from guests" data-uz="Mehmonlarning haqiqiy fikrlari">Отзывы из первых рук</h2>
+      </div>
+      <div class="stars" style="color:var(--brass-bright);"><svg class="glyph" style="width:20px;height:20px;"><use href="#i-star"/></svg><span style="font-family:'Playfair Display',serif;font-size:22px;">4.3 <small style="font-family:'Nunito Sans',sans-serif;font-size:13px;color:var(--ink-faint);" class="i18n" data-ru="/ 143 отзыва" data-en="/ 143 reviews" data-uz="/ 143 sharh">/ 143 отзыва</small></span></div>
+    </div>
+
+    <div class="review-track reveal">
+      <div class="review-card">
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <p class="i18n" data-ru="Отличное место, чтобы отдохнуть и перевести дух. Сервис на высоте — спасибо всей команде." data-en="A wonderful place to slow down and unwind. Service here is world-class — thank you to the whole team." data-uz="Dam olish va nafas rostlash uchun ajoyib joy. Xizmat ko'rsatish darajasi juda yuqori — jamoaga rahmat.">Отличное место, чтобы отдохнуть и перевести дух. Сервис на высоте — спасибо всей команде.</p>
+        <div class="review-foot"><span class="review-name">G'ulomiddin N.</span><span class="review-src">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <p class="i18n" data-ru="Пришли с друзьями — очень тёплый приём, официанты внимательные и добрые. Обязательно вернёмся ещё раз." data-en="Came with a group of friends and had such a warm welcome — the waiters were kind and attentive. We'll definitely be back." data-uz="Do'stlar bilan keldik — juda iliq kutib olishdi, ofitsiantlar mehribon va e'tiborli edi. Albatta yana qaytamiz.">Пришли с друзьями — очень тёплый приём, официанты внимательные и добрые. Обязательно вернёмся ещё раз.</p>
+        <div class="review-foot"><span class="review-name">Muhammad H.</span><span class="review-src">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <p class="i18n" data-ru="Приятная атмосфера, вежливый персонал и по-настоящему аутентичная кухня. Блюда готовят и подают быстро, а выбор — на любой вкус." data-en="A pleasant atmosphere, polite staff and truly authentic cooking. Dishes come out quickly, and there's something on the menu for every taste." data-uz="Yoqimli muhit, xushmuomala xodimlar va haqiqiy did bilan tayyorlangan taomlar. Taomlar tez tayyorlanadi va tortiladi, tanlov esa har bir didga mos.">Приятная атмосфера, вежливый персонал и по-настоящему аутентичная кухня. Блюда готовят и подают быстро, а выбор — на любой вкус.</p>
+        <div class="review-foot"><span class="review-name">Sergey D.</span><span class="review-src">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <p class="i18n" data-ru="Заходил сюда очень часто, пока работал в Намангане. Всегда угощали чем-то от заведения — здесь по праву считают лучшим рестораном в городе." data-en="I used to stop by often while working in Namangan. They'd always bring out a little something extra — it's known around here as the best restaurant in town." data-uz="Namanganda ishlagan paytim tez-tez kelib turardim. Har doim biror narsa sovg'a qilishardi — bu yerda shahardagi eng yaxshi restoran deb bilinadi.">Заходил сюда очень часто, пока работал в Намангане. Всегда угощали чем-то от заведения — здесь по праву считают лучшим рестораном в городе.</p>
+        <div class="review-foot"><span class="review-name">Qasim Z.</span><span class="review-src">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <p class="i18n" data-ru="Еда очень вкусная, обслуживание на высшем уровне, а заведение — красивое и уютное. То, что нужно." data-en="The food is delicious, service is top-notch, and the place itself is beautiful and cozy. Exactly what you'd want." data-uz="Taomlar juda mazali, xizmat ko'rsatish yuqori darajada, joyning o'zi esa chiroyli va shinam. Aynan shu kerak edi.">Еда очень вкусная, обслуживание на высшем уровне, а заведение — красивое и уютное. То, что нужно.</p>
+        <div class="review-foot"><span class="review-name">Katya Y.</span><span class="review-src">Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars"><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg><svg class="glyph"><use href="#i-star"/></svg></div>
+        <p class="i18n" data-ru="Аутентичная турецкая и узбекская кухня, превосходное обслуживание и бесплатный Wi-Fi — впечатления остаются надолго." data-en="Authentic Turkish and Uzbek cuisine, excellent service and free Wi-Fi — the kind of experience that stays with you." data-uz="Haqiqiy turk va o'zbek taomlari, a'lo xizmat va bepul Wi-Fi — uzoq vaqt esda qoladigan taassurot.">Аутентичная турецкая и узбекская кухня, превосходное обслуживание и бесплатный Wi-Fi — впечатления остаются надолго.</p>
+        <div class="review-foot"><span class="review-name">Doniyorbek K.</span><span class="review-src">Google</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><svg class="glyph"><use href="#i-pin"/></svg><span class="i18n" data-ru="Как нас найти" data-en="Find us" data-uz="Bizni qanday topish mumkin">Как нас найти</span></div>
+      <h2 class="i18n" data-ru="Ждём вас в гости" data-en="We'd love to host you" data-uz="Sizni kutamiz">Ждём вас в гости</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="reveal">
+        <div class="info-block">
+          <svg class="glyph"><use href="#i-clock"/></svg>
+          <div><b class="i18n" data-ru="Часы работы" data-en="Hours" data-uz="Ish vaqti">Часы работы</b><p class="i18n" data-ru="Ежедневно · 07:00 — 23:00" data-en="Every day · 7 AM — 11 PM" data-uz="Har kuni · 07:00 — 23:00">Ежедневно · 07:00 — 23:00</p></div>
+        </div>
+        <div class="info-block">
+          <svg class="glyph"><use href="#i-pin"/></svg>
+          <div><b class="i18n" data-ru="Адрес" data-en="Address" data-uz="Manzil">Адрес</b><p>2J5G+2W6, A.Irmatov,<br>Namangan, Uzbekistan</p></div>
+        </div>
+        <div class="info-block">
+          <svg class="glyph"><use href="#i-phone"/></svg>
+          <div><b class="i18n" data-ru="Телефон" data-en="Phone" data-uz="Telefon">Телефон</b><a href="tel:+998555000800">+998 55 500 08 00</a></div>
+        </div>
+        <div class="info-block">
+          <svg class="glyph"><use href="#i-car"/></svg>
+          <div><b class="i18n" data-ru="Парковка" data-en="Parking" data-uz="Avtoturargoh">Парковка</b><p class="i18n" data-ru="Бесплатная парковка на территории и рядом с рестораном" data-en="Free parking on-site and nearby" data-uz="Restoran hududida va yaqinida bepul avtoturargoh">Бесплатная парковка на территории и рядом с рестораном</p></div>
+        </div>
+        <div class="visit-cta">
+          <a href="tel:+998555000800" class="btn btn-primary"><svg class="glyph"><use href="#i-phone"/></svg><span class="i18n" data-ru="Позвонить" data-en="Call now" data-uz="Qo'ng'iroq qilish">Позвонить</span></a>
+          <a href="https://www.instagram.com/istanbul_namangan/" target="_blank" rel="noopener" class="btn btn-ghost"><svg class="glyph"><use href="#i-insta"/></svg><span>Instagram</span></a>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=2J5G%2B2W6,+A.Irmatov,+Namangan,+Uzbekistan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand"><svg class="glyph"><use href="#i-tea"/></svg><span>ISTANBUL</span></div>
+        <p class="i18n" data-ru="Приют вкуса в Намангане — турецкая и узбекская кухня, семейная атмосфера и гостеприимство, которое запоминается." data-en="Asylum of Taste in Namangan — Turkish and Uzbek cuisine, a family atmosphere and hospitality that stays with you." data-uz="Namangan'dagi did boshpanasi — turk va o'zbek taomlari, oilaviy muhit va esda qoladigan mehmondo'stlik.">Приют вкуса в Намангане — турецкая и узбекская кухня, семейная атмосфера и гостеприимство, которое запоминается.</p>
+        <div class="social-row" style="margin-top:24px;">
+          <a href="https://www.instagram.com/istanbul_namangan/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="glyph"><use href="#i-insta"/></svg></a>
+          <a href="https://t.me/istanbul_namangan" target="_blank" rel="noopener" aria-label="Telegram"><svg class="glyph"><use href="#i-telegram"/></svg></a>
+          <a href="https://www.facebook.com/islom.boymirzayev" target="_blank" rel="noopener" aria-label="Facebook"><svg class="glyph"><use href="#i-facebook"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCO5LoEoOq_4PS1ptuDRbATQ" target="_blank" rel="noopener" aria-label="YouTube"><svg class="glyph"><use href="#i-youtube"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b class="i18n" data-ru="Навигация" data-en="Navigate" data-uz="Navigatsiya">Навигация</b>
+          <a href="#about" class="i18n" data-ru="О нас" data-en="About" data-uz="Biz haqimizda">О нас</a>
+          <a href="#journey" class="i18n" data-ru="День в Istanbul" data-en="A day here" data-uz="Kun tartibi">День в Istanbul</a>
+          <a href="#reviews" class="i18n" data-ru="Отзывы" data-en="Reviews" data-uz="Sharhlar">Отзывы</a>
+        </div>
+        <div class="foot-col">
+          <b class="i18n" data-ru="Контакты" data-en="Contact" data-uz="Aloqa">Контакты</b>
+          <a href="tel:+998555000800">+998 55 500 08 00</a>
+          <p style="margin:0;">A.Irmatov, Namangan</p>
+        </div>
+        <div class="foot-col">
+          <b class="i18n" data-ru="Часы работы" data-en="Hours" data-uz="Ish vaqti">Часы работы</b>
+          <p class="i18n" data-ru="Ежедневно 07:00–23:00" data-en="Daily 7 AM–11 PM" data-uz="Har kuni 07:00–23:00">Ежедневно 07:00–23:00</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Istanbul — Asylum of Taste, Namangan</span>
+      <span class="i18n" data-ru="Сделано с уважением к турецкому и узбекскому гостеприимству" data-en="Made with respect for Turkish & Uzbek hospitality" data-uz="Turk va o'zbek mehmondo'stligiga hurmat bilan yaratilgan">Сделано с уважением к турецкому и узбекскому гостеприимству</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose"><svg class="glyph"><use href="#i-close"/></svg></button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+// ---------- LANGUAGE ----------
+var currentLang = 'ru';
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelectorAll('.i18n').forEach(function(el){
+    var val = el.getAttribute('data-' + lang);
+    if(val !== null){ el.textContent = val; }
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
+    btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+  });
+}
+document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    setLang(btn.getAttribute('data-lang-btn'));
+    document.getElementById('mobilePanel').classList.remove('open');
+  });
+});
+
+// ---------- MOBILE NAV ----------
+var burger = document.getElementById('burgerBtn');
+var panel = document.getElementById('mobilePanel');
+burger.addEventListener('click', function(){ panel.classList.toggle('open'); });
+panel.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){ panel.classList.remove('open'); });
+});
+
+// ---------- OPEN NOW (Asia/Tashkent, 07:00-23:00 daily) ----------
+(function(){
+  try{
+    var fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tashkent', hour:'2-digit', hour12:false});
+    var hour = parseInt(fmt.format(new Date()), 10);
+    var badge = document.getElementById('openBadge');
+    var text = document.getElementById('openText');
+    var open = hour >= 7 && hour < 23;
+    if(!open){
+      badge.classList.add('closed');
+      text.setAttribute('data-ru','Сейчас закрыто · откроемся в 07:00');
+      text.setAttribute('data-en','Closed now · opens at 7 AM');
+      text.setAttribute('data-uz','Hozir yopiq · 07:00 da ochiladi');
+      setLang(currentLang);
+    }
+  }catch(e){}
+})();
+
+// ---------- YEAR ----------
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---------- REVEAL ON SCROLL ----------
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+// ---------- LIGHTBOX ----------
+var lightbox = document.getElementById('lightbox');
+var lightboxImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.day-media img').forEach(function(img){
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', function(){
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', function(){ lightbox.classList.remove('open'); });
+lightbox.addEventListener('click', function(e){ if(e.target === lightbox){ lightbox.classList.remove('open'); } });
+
+// init
+setLang('ru');
+</script>
+</body>
+</html>
